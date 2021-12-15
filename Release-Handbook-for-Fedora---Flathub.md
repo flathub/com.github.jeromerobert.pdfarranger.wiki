@@ -5,7 +5,7 @@ This information is probably only relevant to me.
 # Setup terminal with environment variable
 
 ```
-export newver=1.7.1
+export newver=1.8.1
 gnome-terminal &
 exit
 #newline
