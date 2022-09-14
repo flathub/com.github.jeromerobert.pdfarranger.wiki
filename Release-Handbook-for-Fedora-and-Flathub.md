@@ -61,3 +61,9 @@ git push -u origin update-$newver
 # wait for flathubbot to build
 # Rebase and push or use GH-Button
 ```
+
+In case you want to install from the local repository:
+```
+flatpak --user remote-add --no-gpg-verify pdfarranger-local repo
+flatpak --user install pdfarranger-local com.github.jeromerobert.pdfarranger
+```
