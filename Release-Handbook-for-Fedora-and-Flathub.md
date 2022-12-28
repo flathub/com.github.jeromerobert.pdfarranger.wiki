@@ -6,7 +6,7 @@ This information is probably only relevant to me.
 
 ```
 export newver=1.9.2
-gnome-terminal &
+tilix --new-process &
 exit
 #newline
 ```
