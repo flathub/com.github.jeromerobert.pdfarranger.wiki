@@ -1,1 +1,2 @@
-[<img align="right" src="https://repology.org/badge/vertical-allrepos/pdfarranger.svg?exclude_unsupported=1" alt="Repology packaging status for pdfarranger">](https://repology.org/project/pdfarranger/versions)
+* [Linux Uprising PPA for Ubuntu](https://launchpad.net/~linuxuprising/+archive/ubuntu/apps)
+
