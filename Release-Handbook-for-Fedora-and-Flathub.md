@@ -31,8 +31,8 @@ fedpkg build
 ```
 
 ```
+git checkout f38 && git merge main && git push && fedpkg build
 git checkout f37 && git merge main && git push && fedpkg build
-git checkout f36 && git merge main && git push && fedpkg build
 ```
 
 Submit update via bodhi web, add all builds. (rawhide/main doesn't need bodhi)
