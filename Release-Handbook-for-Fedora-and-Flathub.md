@@ -38,6 +38,10 @@ git checkout f37 && git merge main && git push && fedpkg build
 Submit update via bodhi web, add all builds. (rawhide/main doesn't need bodhi)
 -> Remember to add bugs
 
+Preview autochangelog:
+```
+rpmautospec generate-changelog
+```
 
 # Flatpak
 Update to "main" requested but currently not possible
