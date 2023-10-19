@@ -7,24 +7,23 @@ This information is probably only relevant to me.
 ```
 export newver=1.X.Y
 cd ~/fedora-scm/pdfarranger
-git checkout main
+git switch main
 git remote update
 # you may want to pull at this point
-rpmdev-bumpspec -n $newver -c "Update to $newver" *.spec
-#edit message
+rpmdev-bumpspec -n $newver *.spec  # Or edit manually
 spectool -g *.spec
 fedpkg local
 fedpkg new-sources pdfarranger-$newver.tar.gz
 # if "Request is unauthorized.": kinit
 git add *.spec
-git commit -m "Update to $newver"
+git commit -m "Update to $newver"  # remember this uses rpmautospec
 git push
 fedpkg build
 ```
 
 ```
-git checkout f38 && git merge main && git push && fedpkg build
-git checkout f37 && git merge main && git push && fedpkg build
+git switch f38 && git merge main && git push && fedpkg build
+git switch f37 && git merge main && git push && fedpkg build
 ```
 
 Submit update via bodhi web, add all builds. (rawhide/main doesn't need bodhi)
