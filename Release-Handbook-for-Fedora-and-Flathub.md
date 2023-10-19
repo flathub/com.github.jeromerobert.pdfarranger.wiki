@@ -2,18 +2,10 @@ This information is probably only relevant to me.
 
 ***
 
-# Setup terminal with environment variable
-
-```
-export newver=1.9.2
-tilix --new-process &
-exit
-#newline
-```
-
 # Fedora
 
 ```
+export newver=1.X.Y
 cd ~/fedora-scm/pdfarranger
 git checkout main
 git remote update
@@ -44,30 +36,14 @@ rpmautospec generate-changelog
 ```
 
 # Flatpak
-Update to "main" requested but currently not possible
+Branch name change to to "main" requested but currently not possible.
+
+This is now all automated through GHA and dependabot, just review and merge (rebase) the PRs.
+
+
+In case you want to build locally and install from the local repository:
 ```
-cd ~/git/com.github.jeromerobert.pdfarranger
-git remote update
-git checkout master
-git pull origin master
-git checkout -b update-$newver
-git --git-dir=../pdfarranger/.git/ log -n1
-vim com.github.jeromerobert.pdfarranger.yaml
-# Change version and commit hash and 
-# maybe also update pikepdf, shared-modules
-# git submodule update --remote --merge
-# -> New: Update all modules including PDF Arranger using the two scripts
 flatpak-builder --repo=repo --force-clean build-dir/ com.github.jeromerobert.pdfarranger.yaml 
-git add com.github.jeromerobert.pdfarranger.yaml
-git commit -m "Update to $newver"
-git push -u origin update-$newver
-
-# wait for flathubbot to build
-# Rebase and push or use GH-Button
-```
-
-In case you want to install from the local repository:
-```
 flatpak --user remote-add --no-gpg-verify pdfarranger-local repo
 flatpak --user install pdfarranger-local com.github.jeromerobert.pdfarranger
 ```
