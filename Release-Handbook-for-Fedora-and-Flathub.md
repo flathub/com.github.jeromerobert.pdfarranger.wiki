@@ -34,6 +34,8 @@ Preview autochangelog:
 rpmautospec generate-changelog
 ```
 
+Autochangelog specifics: https://docs.pagure.org/Fedora-Infra.rpmautospec/autochangelog.html
+
 # Flatpak
 Branch name change to to "main" requested but currently not possible.
 
