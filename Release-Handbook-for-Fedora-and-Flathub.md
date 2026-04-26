@@ -48,3 +48,11 @@ flatpak-builder --repo=repo --force-clean build-dir/ com.github.jeromerobert.pdf
 flatpak --user remote-add --no-gpg-verify pdfarranger-local repo
 flatpak --user install pdfarranger-local com.github.jeromerobert.pdfarranger
 ```
+
+Useful for debugging, bash in a flatpak container:
+```
+flatpak run -d --command=bash com.github.jeromerobert.pdfarranger
+flatpak run --command=bash com.github.jeromerobert.pdfarranger
+```
+
+I think -d is the debugging flag which runs the Sdk version of the runtime and without -d it runs in the regular runtime.
